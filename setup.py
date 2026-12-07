@@ -204,7 +204,7 @@ setup_kwargs: dict[str, Any] = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/aedev-group/aedev_project_manager',
-    'version': '0.4.46',
+    'version': '0.4.47',
     'zip_safe': True,
 }
 
