@@ -58,7 +58,6 @@ def cleanup_caches():
     CACHED_TPL_PROJECTS.clear()
 
 
-# noinspection PyUnusedLocal
 def test_declaration_of_template_vars(cleanup_caches):
     assert isinstance(PUTTABLE_TEMPLATE_PATH_PFX, str)
     assert isinstance(REFRESHABLE_TEMPLATE_MARKER, str)

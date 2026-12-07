@@ -2,9 +2,8 @@
 template processing helpers
 ===========================
 
-this module extends the template processing engine of the :mod:`ae.managed_files` portion with
-helper s to manage Python projects.
-
+this module extends the template processing engine of the ``ae`` namespace portion :mod:`~ae.managed_files` with
+helpers to manage Python projects.
 """
 import os
 from difflib import context_diff, diff_bytes, ndiff, unified_diff
@@ -102,7 +101,6 @@ def _get_and_log_project_templates(cae: ConsoleApp, pdv: ProjectDevVars) -> Temp
 
 
 def _get_app_tpl_options(cae: ConsoleApp, pdv: ProjectDevVars) -> dict[str, str]:
-    # noinspection PyUnnecessaryCast
     req_ver = {_o: cast(str, get_app_option(pdv, _o)) for _o in cae.cfg_options
                if _o.endswith(TPL_PATH_OPTION_SUFFIX) or _o.endswith(TPL_VERSION_OPTION_SUFFIX)} \
             if 'main_app_options' in pdv else {}
@@ -238,7 +236,6 @@ def clone_template_project(import_name: str, version_tag: str) -> str:
             output = run_git_traced(445, "git", "sparse-checkout", "add", tpl_dir, exit_on_err=False)
         path = "" if output and output[0].startswith(EXEC_GIT_ERR_PREFIX) else os_path_join(path, *sub_dir_parts)
 
-    # noinspection PyTypeChecker
     return path
 
 

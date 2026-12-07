@@ -497,7 +497,7 @@ def _check_or_install_outdated_reqs(pdv: ProjectDevVars, check_only: bool):
 
     cool_in = pip_install(project_path, *cool_reqs, cooldown_period=period, **ins_opts) if period and cool_reqs else {}
     if period:
-        msg = "outdated and cooled-down projects"
+        msg = "outdated and cooled-down projects (required by project setup)"
         cae.dpo(f" ---- {act} {len(cool_in)} {msg}, out of the {len(cool_reqs)} projects:{ppp(cool_reqs)}")
         if verbose:     # includes implicit/not-directly-required projects
             ins = [_n + PROJECT_VERSION_SEP + str(_v["version"]) for _n, _v in cool_in.items() if _v["requested"]]
@@ -509,7 +509,7 @@ def _check_or_install_outdated_reqs(pdv: ProjectDevVars, check_only: bool):
             cae.po(f"  --- {act} {len(cool_in)} {msg}:{ppp(sorted(ins))}")
 
     hot_in = pip_install(project_path, *hot_reqs, **ins_opts) if hot_reqs else {}
-    msg = "outdated " + ("and hot (excluded from cool-down) " if period else "") + "projects"
+    msg = "outdated " + ("and hot (excluded from cool-down) " if period else "") + "projects (required by setup)"
     cae.dpo(f" ---- {act} {len(hot_in)} {msg}, out of the {len(hot_reqs)} required projects:{ppp(sorted(hot_reqs))}")
     if verbose:
         ins = [_nam + PROJECT_VERSION_SEP + str(_v["version"]) for _nam, _v in hot_in.items() if _v["requested"]]
@@ -2428,16 +2428,17 @@ class PythonanywhereCom(RemoteHost):        # pragma: no cover
                 cae.po("  --- no extra files to clean up found on server")
 
         deploy_msg = f"{len(to_deploy) + len(to_delete) + len(to_cleanup)} {which_files} files (in {version_tag})"
-        deploy_files = ":" + ppp(sorted(to_deploy)) if verbose else ""
+        deploy_files = ppp(sorted(to_deploy)) if verbose else f"{to_deploy=}"
         delete_msg = f"{len(to_delete)} deletable and {len(to_cleanup)} cleanup-able files"
-        delete_files = ":" + ppp(sorted(to_delete | to_cleanup)) if verbose else ""
+        delete_files = ppp(sorted(to_delete | to_cleanup)) if verbose else f"{to_delete=} {to_cleanup=}"
         if action == 'check':
-            cae.po(f" ===  {deploy_msg} found to update on server ({deployed_ver}){deploy_files}")
-            cae.po(f"      found {delete_msg}{delete_files}")
-        else:
-            cae.po(f" ===  updating {deploy_msg} to server (replacing old version {deployed_ver}){deploy_files}")
+            cae.po(f" ===  {deploy_msg} found to update on server ({deployed_ver}): {deploy_files}")
             if to_delete or to_cleanup:
-                cae.po(f"      including remove of {delete_msg} from server{delete_files}")
+                cae.po(f"      found {delete_msg}: {delete_files}")
+        else:
+            cae.po(f" ===  updating {deploy_msg} to server (replacing old version {deployed_ver}): {deploy_files}")
+            if to_delete or to_cleanup:
+                cae.po(f"      including remove of {delete_msg} from server: {delete_files}")
 
         return prj_desc, project_path, to_deploy, to_delete | to_cleanup
 

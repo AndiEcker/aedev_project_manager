@@ -1,16 +1,16 @@
 <!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.aedev v0.3.36 -->
 <!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.namespace_root_tpls v0.3.33 -->
-# project_manager 0.4.45
+# project_manager 0.4.46
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/aedev-group/aedev_project_manager/develop?logo=python)](
     https://gitlab.com/aedev-group/aedev_project_manager)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/aedev-group/aedev_project_manager/release0.4.45?logo=python)](
-    https://gitlab.com/aedev-group/aedev_project_manager/-/tree/release0.4.45)
+    https://img.shields.io/gitlab/pipeline/aedev-group/aedev_project_manager/release0.4.46?logo=python)](
+    https://gitlab.com/aedev-group/aedev_project_manager/-/tree/release0.4.46)
 [![PyPIVersions](https://img.shields.io/pypi/v/aedev_project_manager)](
     https://pypi.org/project/aedev-project-manager/#history)
 
->aedev namespace package portion project_manager: maintain Python projects locally and remotely.
+>aedev namespace /home/andi/src/aedev_project_manager portion project_manager: .
 
 [![Coverage](https://aedev-group.gitlab.io/aedev_project_manager/coverage.svg)](
     https://aedev-group.gitlab.io/aedev_project_manager/coverage/index.html)

@@ -216,7 +216,7 @@ def ensure_tst_ns_portion_version_file(project_path: str) -> str:
 
 @pytest.fixture
 def gitlab_remote():
-    """ provide a connected Gitlab remote repository api """
+    """ provide a connected GitLab remote repository api """
     assert tst_mtn_token, f"missing/empty GitLab maintainer user account token in module variable {tst_mtn_token=}"
     remote_project = GitlabCom()
     remote_project.connect(pdv_with_email(**{'REPO_HOST_PROTOCOL': "https://",
