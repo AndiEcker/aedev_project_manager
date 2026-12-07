@@ -684,7 +684,7 @@ def _check_version(version_number: str, prefix_to_check: str = "") -> str:
     if prefix_to_check:
         prefix_len = len(prefix_to_check)
         if version_number[:prefix_len] != prefix_to_check:
-            cae.shutdown(76, error_message=f"{version_number=} is missing the version tag prefix '{prefix_to_check}")
+            cae.shutdown(76, error_message=f"{version_number=} is missing the version tag prefix '{prefix_to_check}'")
         version_number = version_number[prefix_len:]
 
     if version_number.count('.') != 2:
@@ -1410,6 +1410,12 @@ class RemoteHost:               # pragma: no cover
         remote_branch = f"{ini_pdv['REMOTE_ORIGIN']}/{main_branch}"
         remote_names = ini_pdv.pdv_val('remote_urls')
 
+        if version_tag == 'LATEST':
+            pkg_version = latest_remote_version(ini_pdv, increment_part=0)
+            version_tag = ini_pdv['GIT_VERSION_TAG_PREFIX'] + pkg_version
+        else:
+            pkg_version = _check_version(version_tag, prefix_to_check=ini_pdv['GIT_VERSION_TAG_PREFIX'])
+
         errors = _update_project(ini_pdv, remote_names=remote_names)
         cae.chk(84, not bool(errors), f"update project errors:{ppp(errors)}" + hint(
             'pjm', self.release_project, " later to retry if server is currently unavailable, or check remotes config"))
@@ -1417,12 +1423,6 @@ class RemoteHost:               # pragma: no cover
         # switch back to local main_branch and then merge-in the release-branch&-tag from remotes/origin/main_branch
         git_checkout(project_path, "-B", main_branch, force=_act_force_opt(ini_pdv), remote_names=remote_names)
         git_merge(project_path, remote_branch, commit_msg_file=ini_pdv['COMMIT_MSG_FILE_NAME'])
-
-        if version_tag == 'LATEST':
-            pkg_version = latest_remote_version(ini_pdv, increment_part=0)
-            version_tag = ini_pdv['GIT_VERSION_TAG_PREFIX'] + pkg_version
-        else:
-            pkg_version = _check_version(version_tag, prefix_to_check=ini_pdv['GIT_VERSION_TAG_PREFIX'])
 
         tag_remotes = set(git_tag_remotes(project_path, version_tag, remote_names=remote_names))
         cae.chk(85, set(remote_names) == tag_remotes, f"missing {version_tag=} at {set(remote_names) - tag_remotes}")
