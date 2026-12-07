@@ -1,4 +1,4 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.109
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.109
 # pylint: disable=redefined-outer-name, unused-argument; suppress fixtures conflicts (silly pylint)
 """ fixtures for to test this project """
 import os
@@ -230,11 +230,3 @@ def sys_argv_app_key_restore(tst_app_key):          # needed for tests using sys
 def tst_app_key():
     """ provide value used in tests for AppBase.app_key. """
     return 'pyTstConsAppKey'
-
-
-@pytest.fixture
-def tst_system(cons_app):
-    """ CURRENTLY NOT USED """
-    # pylint: disable=import-outside-toplevel, no-name-in-module, import-error
-    from ae.sys_core import SystemBase      # type: ignore
-    yield SystemBase('Tst', cons_app, dict(User='TstUsr', Password='Tst Pwd', Dsn='TstDb@TstHost'))

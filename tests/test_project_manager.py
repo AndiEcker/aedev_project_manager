@@ -301,7 +301,6 @@ class TestActions:
         tpl_name = PUTTABLE_TEMPLATE_PATH_PFX + "add_tpl_file.xyz"
         tpl_content = "tpl content"
         tpl_src_path = os_path_join(module_repo_path, tpl_name)
-        # noinspection PyTypeChecker
         write_file(tpl_src_path, tpl_content)
         tpl_dst_path = os_path_join(module_repo_path, tst_ns_name, tpl_name[len(PUTTABLE_TEMPLATE_PATH_PFX):])
         mod_pdv = pdv_with_email(project_path=module_repo_path)
@@ -333,13 +332,10 @@ class TestActions:
 
         assert not os_path_isfile(tpl_dst_path)
 
-        # noinspection PyTypeChecker
         assert not add_children_file(mod_pdv, tpl_src_path, tst_ns_name, mod_pdv)
 
         assert os_path_isfile(tpl_dst_path)
-        # noinspection PyTypeChecker
         assert tpl_content in read_file(tpl_dst_path)
-        # noinspection PyTypeChecker
         assert REFRESHABLE_TEMPLATE_MARKER in read_file(tpl_dst_path)
 
     def test_build_gui_app(self, tmp_path):
@@ -522,7 +518,6 @@ class TestActions:
         check_integrity(pdv_with_email(project_path=changed_repo_path), 'manage.py')
 
         output = capsys.readouterr().out
-        # noinspection PyTypeChecker
         assert os_path_basename(changed_repo_path) in output
         assert " ==== run integrity checks for " in output
 
@@ -666,14 +661,12 @@ class TestActions:
         check_resources(pdv_with_email(project_path=changed_repo_path))
 
         output = capsys.readouterr().out
-        # noinspection PyTypeChecker
         assert os_path_basename(changed_repo_path) in output
         assert "=== checked image, sound and other resources" in output
 
         check_resources(pdv_with_email(project_path=empty_repo_path))
 
         output = capsys.readouterr().out
-        # noinspection PyTypeChecker
         assert os_path_basename(empty_repo_path) in output
         assert "=== checked image, sound and other resources" in output
 
@@ -1954,7 +1947,7 @@ class TestHelpersLocal:
 
         assert _init_children_pdv_args(par_pdv, [ARG_ALL]) == list(chi_vars.values())
 
-        ch3_dir = os_path_join(cast(str, os_path_dirname(empty_repo_path)), 'p3')
+        ch3_dir = os_path_join(os_path_dirname(empty_repo_path), 'p3')
         chi_pdvs = _init_children_pdv_args(par_pdv, ['p3'])
 
         assert len(chi_pdvs) == 1
